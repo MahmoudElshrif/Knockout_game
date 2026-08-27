@@ -4,3 +4,4 @@ extends Node
 signal switch_turns
 signal start_player_turn
 signal start_enemy_turn
+signal damage_enemy(damage: float)

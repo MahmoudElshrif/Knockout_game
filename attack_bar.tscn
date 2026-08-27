@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cplmb7arbblf4"]
 
+[ext_resource type="Script" uid="uid://c1rtweuimpyoj" path="res://attack_bar.gd" id="1_d23rf"]
+
 [sub_resource type="Shader" id="Shader_d23rf"]
 code = "shader_type canvas_item;
 
@@ -33,6 +35,7 @@ shader = SubResource("Shader_d23rf")
 shader_parameter/grad = SubResource("GradientTexture1D_m7xe0")
 
 [node name="AttackBar" type="Node2D" unique_id=1274971896]
+script = ExtResource("1_d23rf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=242569560]
 material = SubResource("ShaderMaterial_dsemh")

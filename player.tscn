@@ -19,5 +19,4 @@ offset_bottom = 8.0
 shape = SubResource("RectangleShape2D_q5cii")
 
 [node name="attacktimer" type="Timer" parent="." unique_id=607971587]
-wait_time = 0.6
 one_shot = true

@@ -1,8 +1,53 @@
 [gd_scene format=3 uid="uid://cnvsobe72xpmo"]
 
-[node name="Opponent" type="CharacterBody2D" unique_id=1152984932]
+[ext_resource type="Script" uid="uid://ex863d7vgckv" path="res://opponent.gd" id="1_amo4f"]
+[ext_resource type="Script" uid="uid://ccpiqn5kfbg0v" path="res://scripts/EnemyStateMachine.gd" id="2_cafab"]
+[ext_resource type="Script" uid="uid://2l6hl6gr5hxm" path="res://scripts/EnemyStates/Idle.gd" id="3_hwpof"]
+[ext_resource type="Script" uid="uid://cavqg516g0t5k" path="res://scripts/EnemyStates/track.gd" id="4_hwpof"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvhhs"]
+size = Vector2(150, 434)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hwpof"]
+font_size = 32
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1152984932]
+collision_layer = 32
+collision_mask = 34
+script = ExtResource("1_amo4f")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=987032319]
-offset_left = -74.0
-offset_top = -429.0
-offset_right = 76.0
+offset_left = -75.0
+offset_top = -214.5
+offset_right = 75.0
+offset_bottom = 214.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1017066720]
+shape = SubResource("RectangleShape2D_tvhhs")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1950952141 node_paths=PackedStringArray("enemy", "debuglabel", "start_state")]
+script = ExtResource("2_cafab")
+enemy = NodePath("..")
+debuglabel = NodePath("../debug")
+start_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=607945060]
+script = ExtResource("3_hwpof")
+attacktime = 10000.0
+
+[node name="Track" type="Node" parent="StateMachine" unique_id=1456071982]
+script = ExtResource("4_hwpof")
+attacktime = 2.0
+
+[node name="attacktimer" type="Timer" parent="StateMachine" unique_id=674404900]
+one_shot = true
+
+[node name="debug" type="Label" parent="." unique_id=884491244]
+offset_left = -29.0
+offset_top = -282.0
+offset_right = 28.0
+offset_bottom = -237.0
+text = "Idle"
+label_settings = SubResource("LabelSettings_hwpof")
+
+[connection signal="timeout" from="StateMachine/attacktimer" to="StateMachine" method="_on_attacktimer_timeout"]
