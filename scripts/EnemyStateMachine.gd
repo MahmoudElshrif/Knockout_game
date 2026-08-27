@@ -12,7 +12,7 @@ func enter(prev_state : String):
 	
 
 func start_attack():
-	switch_to("track")
+	switch_to("armsattack")
 
 func finish_attack():
 	switch_to("idle")

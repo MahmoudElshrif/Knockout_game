@@ -7,6 +7,7 @@
 size = Vector2(3433, 439)
 
 [node name="Node2D" type="Node2D" unique_id=358215731]
+metadata/_edit_horizontal_guides_ = [593.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1909396692]
 offset_left = -70.0
@@ -19,7 +20,7 @@ color = Color(0.492889, 0.49288905, 0.492889, 1)
 position = Vector2(936, 585)
 
 [node name="Opponent" parent="." unique_id=1152984932 instance=ExtResource("2_0e48y")]
-position = Vector2(514, 368)
+position = Vector2(304, 368)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2033784214]
 collision_layer = 2

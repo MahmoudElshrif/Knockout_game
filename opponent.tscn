@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ef5nontkhf65" path="res://scripts/EnemyStates/trackAim.gd" id="5_nsxeh"]
 [ext_resource type="Script" uid="uid://l2trjpie84a7" path="res://scripts/EnemyStates/trackJump.gd" id="6_udfl5"]
 [ext_resource type="Script" uid="uid://hw50s2svrrq" path="res://scripts/EnemyStates/trackSlam.gd" id="7_n3212"]
+[ext_resource type="Script" uid="uid://cv1fptmvhj0su" path="res://scripts/EnemyStates/ArmsAttack.gd" id="8_udfl5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvhhs"]
 size = Vector2(150, 434)
@@ -56,6 +57,12 @@ script = ExtResource("6_udfl5")
 [node name="Slam" type="Node" parent="StateMachine/Track" unique_id=36633214]
 script = ExtResource("7_n3212")
 
+[node name="ArmsAttack" type="Node" parent="StateMachine" unique_id=1563060786]
+script = ExtResource("8_udfl5")
+
+[node name="Timersummon" type="Timer" parent="StateMachine/ArmsAttack" unique_id=1562965538]
+wait_time = 0.4
+
 [node name="debug" type="Label" parent="." unique_id=884491244]
 offset_left = 152.0
 offset_top = -10.0
@@ -66,3 +73,4 @@ label_settings = SubResource("LabelSettings_hwpof")
 
 [connection signal="timeout" from="StateMachine/Track/Aim/Timer" to="StateMachine/Track/Aim" method="_on_timer_timeout"]
 [connection signal="finished_attack" from="StateMachine/Track/Slam" to="StateMachine/Track" method="_on_slam_finished_attack"]
+[connection signal="timeout" from="StateMachine/ArmsAttack/Timersummon" to="StateMachine/ArmsAttack" method="_on_timersummon_timeout"]
