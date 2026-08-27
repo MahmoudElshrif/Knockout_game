@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://co8sc6uk4xtv"]
 
 [ext_resource type="Script" uid="uid://cb64q6j17fk5k" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bdasuciprilkl" path="res://gloves.tscn" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5cii"]
 size = Vector2(22, 16)
@@ -14,6 +15,12 @@ attack_height = 400.0
 movement_speed = 400.0
 jump_height = 1000.0
 grav = 50.0
+
+[node name="Gloves2" parent="." unique_id=1424558666 instance=ExtResource("2_onrkg")]
+visible = false
+position = Vector2(-4.2441363, 8.488274)
+rotation = 0.43143052
+scale = Vector2(0.35617465, 0.35617465)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1271157412]
 offset_left = -11.0
@@ -31,3 +38,8 @@ one_shot = true
 [node name="buffer" type="Timer" parent="." unique_id=400798615]
 wait_time = 0.3
 one_shot = true
+
+[node name="Gloves" parent="." unique_id=1732872184 instance=ExtResource("2_onrkg")]
+visible = false
+position = Vector2(-16.976542, 20.513327)
+rotation = 0.43143052

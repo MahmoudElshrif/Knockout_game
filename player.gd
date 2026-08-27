@@ -29,9 +29,17 @@ func _ready() -> void:
 	get_parent().add_child.call_deferred(bar)
 	bar.hide()
 	bar.global_position = global_position
+	bar.hit.connect(attack_bar_hit)
+	bar.finish.connect(attack_bar_finish)
 	
 	Global.player = self
-	
+
+func attack_bar_hit(power : int):
+	attack_power += power
+
+func attack_bar_finish():
+	attack(attack_power)
+
 func enter_turn_state():
 	is_dodging = false
 
@@ -40,8 +48,12 @@ func enter_enemy_state():
 
 func _start_attack():
 	
-	bar.global_position.x = global_position.x
+	bar.global_position.x = global_position.x - 50
+	
+	bar.global_position.y = start_y - attack_height + 100
+	
 	bar.show()
+	bar.start_attack(3)
 	
 	$attacktimer.start()
 	is_attacking = true
@@ -50,16 +62,22 @@ func _start_attack():
 	attack_power = 0
 	attack_tween = create_tween()
 	global_position.y = start_y
-	attack_tween.tween_property(self,"global_position:y",start_y - attack_height,$attacktimer.wait_time / 2.).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	attack_tween.tween_property(self,"global_position:y",start_y - attack_height,0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	#attack_tween.tween_callback(func () : attack(attack))
 
 func attack(power : int):
 	is_attacking = false
-	print(power)
 	
 	bar.hide()
 	
-	EventBus.start_enemy_turn.emit()
+	EventBus.damage_enemy.emit(power)
+	
+	if(attack_tween):
+		attack_tween.kill()
+	
+	attack_tween = create_tween()
+	attack_tween.tween_property(self,"global_position:y",start_y,0.8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	
 
 func calc_attack_power():
 	var height := start_y - global_position.y
@@ -75,8 +93,6 @@ func _input(event: InputEvent) -> void:
 		if(event.is_action_pressed("ui_accept")):
 			if(not is_attacking):
 				_start_attack()
-			else:
-				attack(calc_attack_power())
 
 func jump():
 	velocity.y = -jump_height

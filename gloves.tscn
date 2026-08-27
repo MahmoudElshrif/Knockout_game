@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bdasuciprilkl"]
+
+[ext_resource type="Texture2D" uid="uid://6hwap42rsh4g" path="res://assets/circle.svg" id="1_2hg5u"]
+
+[node name="Gloves" type="Node2D" unique_id=1424558666]
+scale = Vector2(0.48442775, 0.48442775)
+
+[node name="Circle" type="Sprite2D" parent="." unique_id=400199040]
+position = Vector2(-37, 0)
+scale = Vector2(0.7, 0.66)
+texture = ExtResource("1_2hg5u")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2116607130]
+offset_left = -6.0
+offset_top = -22.0
+offset_right = 5.0
+offset_bottom = 22.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=242774293]
+offset_left = -13.0
+offset_top = -20.0
+offset_right = -6.0
+offset_bottom = 20.0
+color = Color(0, 0.54678285, 0.77260935, 1)
+metadata/_edit_use_anchors_ = true
