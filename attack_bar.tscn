@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cplmb7arbblf4"]
+
+[sub_resource type="Shader" id="Shader_d23rf"]
+code = "shader_type canvas_item;
+
+
+uniform sampler2D grad;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	COLOR.rgb = texture(grad,vec2(UV.y,0.)).rgb;
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="Gradient" id="Gradient_dsemh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.20000017, 0.8)
+colors = PackedColorArray(0, 1, 0.11522913, 1, 0.9902282, 1, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m7xe0"]
+gradient = SubResource("Gradient_dsemh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dsemh"]
+shader = SubResource("Shader_d23rf")
+shader_parameter/grad = SubResource("GradientTexture1D_m7xe0")
+
+[node name="AttackBar" type="Node2D" unique_id=1274971896]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=242569560]
+material = SubResource("ShaderMaterial_dsemh")
+offset_top = -400.0
+offset_right = 10.0

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cnvsobe72xpmo"]
+
+[node name="Opponent" type="CharacterBody2D" unique_id=1152984932]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=987032319]
+offset_left = -74.0
+offset_top = -429.0
+offset_right = 76.0

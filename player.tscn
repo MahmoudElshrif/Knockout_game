@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://co8sc6uk4xtv"]
+
+[ext_resource type="Script" uid="uid://cb64q6j17fk5k" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5cii"]
+size = Vector2(22, 16)
+
+[node name="Player" type="CharacterBody2D" unique_id=553235395]
+script = ExtResource("1_4flbx")
+attack_height = 400.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1271157412]
+offset_left = -11.0
+offset_top = -8.0
+offset_right = 11.0
+offset_bottom = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=221248249]
+shape = SubResource("RectangleShape2D_q5cii")
+
+[node name="attacktimer" type="Timer" parent="." unique_id=607971587]
+wait_time = 0.6
+one_shot = true
