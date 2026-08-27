@@ -24,8 +24,8 @@ void fragment() {
 
 [sub_resource type="Gradient" id="Gradient_dsemh"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.20000017, 0.8)
-colors = PackedColorArray(0, 1, 0.11522913, 1, 0.9902282, 1, 0, 1, 1, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.2, 0.45, 0.55, 0.8)
+colors = PackedColorArray(1, 0, 0, 1, 0.9902282, 1, 0, 1, 0, 1, 0.11522913, 1, 0.9902282, 1, 0, 1, 1, 0, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_m7xe0"]
 gradient = SubResource("Gradient_dsemh")
@@ -39,5 +39,9 @@ script = ExtResource("1_d23rf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=242569560]
 material = SubResource("ShaderMaterial_dsemh")
-offset_top = -400.0
-offset_right = 10.0
+offset_left = -5.0
+offset_top = -200.0
+offset_right = 5.0
+offset_bottom = 200.0
+scale = Vector2(1.1815509, 1.1815509)
+pivot_offset_ratio = Vector2(0.5, 0.5)

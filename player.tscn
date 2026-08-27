@@ -6,17 +6,28 @@
 size = Vector2(22, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=553235395]
+scale = Vector2(1.4137151, 1.4137151)
+collision_layer = 16
+collision_mask = 18
 script = ExtResource("1_4flbx")
 attack_height = 400.0
+movement_speed = 400.0
+jump_height = 1000.0
+grav = 50.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1271157412]
 offset_left = -11.0
 offset_top = -8.0
 offset_right = 11.0
 offset_bottom = 8.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=221248249]
 shape = SubResource("RectangleShape2D_q5cii")
 
 [node name="attacktimer" type="Timer" parent="." unique_id=607971587]
+one_shot = true
+
+[node name="buffer" type="Timer" parent="." unique_id=400798615]
+wait_time = 0.3
 one_shot = true

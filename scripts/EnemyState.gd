@@ -10,8 +10,6 @@ func _ready():
 
 func enter(prev_state : String):
 	super.enter(prev_state)
-	
-	root.attacktimer.start(attacktime)
 
 func update(delta : float):
 	if(not parent.is_root):

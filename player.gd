@@ -6,8 +6,12 @@ const ATTACK_BAR := preload("res://attack_bar.tscn")
 
 @export var attack_height :float= 300
 @export var movement_speed : float = 300
+@export var jump_height : float = 400
+@export var grav : float = 10.
 
 @onready var start_y : float = global_position.y
+
+var attack_power : int = 0
 
 var is_attacking := false
 var attack_tween : Tween
@@ -43,12 +47,11 @@ func _start_attack():
 	is_attacking = true
 	if(attack_tween):
 		attack_tween.kill()
-	
+	attack_power = 0
 	attack_tween = create_tween()
 	global_position.y = start_y
 	attack_tween.tween_property(self,"global_position:y",start_y - attack_height,$attacktimer.wait_time / 2.).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	attack_tween.tween_property(self,"global_position:y",start_y,$attacktimer.wait_time / 2.).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
-	attack_tween.tween_callback(func () : attack(0))
+	#attack_tween.tween_callback(func () : attack(attack))
 
 func attack(power : int):
 	is_attacking = false
@@ -75,10 +78,32 @@ func _input(event: InputEvent) -> void:
 			else:
 				attack(calc_attack_power())
 
+func jump():
+	velocity.y = -jump_height
 func _handle_movement():
 	var move_dir := Input.get_axis("left","right")
 	
-	velocity.x = move_dir * movement_speed
+	
+	var vel = move_dir * movement_speed
+	
+	if(Input.is_action_pressed("sprint")):
+		vel *= 2.4
+	
+	velocity.x = vel
+	
+	if(Input.is_action_just_pressed("jump")):
+		$buffer.start()
+		
+	
+	if(velocity.y < 0 and Input.is_action_just_released("jump")):
+		velocity.y = 0
+	
+	if(is_on_floor()):
+		if($buffer.time_left > 0):
+			$buffer.stop()
+			jump()
+	
+	velocity.y += grav
 	
 	move_and_slide()
 	

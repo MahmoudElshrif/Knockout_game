@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://ccpiqn5kfbg0v" path="res://scripts/EnemyStateMachine.gd" id="2_cafab"]
 [ext_resource type="Script" uid="uid://2l6hl6gr5hxm" path="res://scripts/EnemyStates/Idle.gd" id="3_hwpof"]
 [ext_resource type="Script" uid="uid://cavqg516g0t5k" path="res://scripts/EnemyStates/track.gd" id="4_hwpof"]
+[ext_resource type="Script" uid="uid://ef5nontkhf65" path="res://scripts/EnemyStates/trackAim.gd" id="5_nsxeh"]
+[ext_resource type="Script" uid="uid://l2trjpie84a7" path="res://scripts/EnemyStates/trackJump.gd" id="6_udfl5"]
+[ext_resource type="Script" uid="uid://hw50s2svrrq" path="res://scripts/EnemyStates/trackSlam.gd" id="7_n3212"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvhhs"]
 size = Vector2(150, 434)
@@ -35,19 +38,31 @@ start_state = NodePath("Idle")
 script = ExtResource("3_hwpof")
 attacktime = 10000.0
 
-[node name="Track" type="Node" parent="StateMachine" unique_id=1456071982]
+[node name="Track" type="Node" parent="StateMachine" unique_id=1456071982 node_paths=PackedStringArray("start_state")]
 script = ExtResource("4_hwpof")
-attacktime = 2.0
+attacktime = 10.0
+start_state = NodePath("Aim")
 
-[node name="attacktimer" type="Timer" parent="StateMachine" unique_id=674404900]
+[node name="Aim" type="Node" parent="StateMachine/Track" unique_id=1274136109]
+script = ExtResource("5_nsxeh")
+
+[node name="Timer" type="Timer" parent="StateMachine/Track/Aim" unique_id=57290470]
+wait_time = 0.7
 one_shot = true
 
+[node name="Jump" type="Node" parent="StateMachine/Track" unique_id=1781706032]
+script = ExtResource("6_udfl5")
+
+[node name="Slam" type="Node" parent="StateMachine/Track" unique_id=36633214]
+script = ExtResource("7_n3212")
+
 [node name="debug" type="Label" parent="." unique_id=884491244]
-offset_left = -29.0
-offset_top = -282.0
-offset_right = 28.0
-offset_bottom = -237.0
+offset_left = 152.0
+offset_top = -10.0
+offset_right = 209.0
+offset_bottom = 35.0
 text = "Idle"
 label_settings = SubResource("LabelSettings_hwpof")
 
-[connection signal="timeout" from="StateMachine/attacktimer" to="StateMachine" method="_on_attacktimer_timeout"]
+[connection signal="timeout" from="StateMachine/Track/Aim/Timer" to="StateMachine/Track/Aim" method="_on_timer_timeout"]
+[connection signal="finished_attack" from="StateMachine/Track/Slam" to="StateMachine/Track" method="_on_slam_finished_attack"]

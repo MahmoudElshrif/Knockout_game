@@ -3,7 +3,6 @@ class_name EnemyStateMachine
 
 @export var enemy : Enemy
 @export var debuglabel : Label
-@onready var attacktimer : Timer = $attacktimer
 
 func enter(prev_state : String):
 	super.enter(prev_state)
@@ -32,7 +31,3 @@ func update(delta : float):
 	if(debuglabel.text):
 		debuglabel.text = ""
 	super.update(delta)
-
-
-func _on_attacktimer_timeout() -> void:
-	EventBus.start_player_turn.emit()
