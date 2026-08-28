@@ -27,7 +27,7 @@ func start_attack(number: int) -> void:
 		add_child(indicator)
 
 		var start_x := bar.position.x + bar.size.x / 2.0
-		var start_y := bar.position.y + bar.size.y + i * (indicator_spacing * randf_range(0.8,1.5))
+		var start_y := bar.position.y + bar.size.y + i * (indicator_spacing * randf_range(0.8,1.3))
 		indicator.position = Vector2(start_x, start_y)
 
 		bars.append(indicator)

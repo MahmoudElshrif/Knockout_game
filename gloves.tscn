@@ -12,10 +12,9 @@ texture = ExtResource("1_2hg5u")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2116607130]
 offset_left = -6.0
-offset_top = -22.0
+offset_top = -18.57862
 offset_right = 5.0
-offset_bottom = 22.0
-metadata/_edit_use_anchors_ = true
+offset_bottom = 18.57862
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=242774293]
 offset_left = -13.0

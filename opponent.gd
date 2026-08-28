@@ -7,6 +7,8 @@ var original_pos : Vector2
 
 var health := 20
 
+var phase := 0
+
 func _ready() -> void:
 	original_pos = global_position
 	target = Global.player
@@ -16,9 +18,13 @@ func damage(power : int):
 	health -= power
 	if(health <= 0):
 		$ColorRect.color = Color.GREEN
+		phase += 1
+		await get_tree().create_timer(1.3).timeout
 	else:
 		await get_tree().create_timer(0.5).timeout
-		EventBus.start_enemy_turn.emit()
+
+	$ColorRect.color = Color.WHITE
+	EventBus.start_enemy_turn.emit()
 
 func _physics_process(delta: float) -> void:
 	if(not target):

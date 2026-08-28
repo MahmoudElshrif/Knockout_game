@@ -9,10 +9,12 @@ func enter(prev_state : String):
 	
 	EventBus.start_enemy_turn.connect(start_attack)
 	EventBus.start_player_turn.connect(finish_attack)
-	
 
 func start_attack():
-	switch_to("armsattack")
+	if(enemy.phase == 0):
+		switch_to("track")
+	else:
+		switch_to("armsattack")
 
 func finish_attack():
 	switch_to("idle")

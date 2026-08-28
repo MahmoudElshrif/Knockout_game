@@ -9,7 +9,7 @@ func enter(prev_state : String):
 	
 	tween = create_tween()
 	
-	tween.tween_property(root.enemy,"global_rotation_degrees",0,0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(root.enemy,"global_rotation_degrees",0,0.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 
 	$Timer.start()
 

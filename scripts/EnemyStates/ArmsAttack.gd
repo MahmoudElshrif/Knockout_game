@@ -10,6 +10,10 @@ func enter(prev_state : String):
 	summon_index = -1
 	$Timersummon.start()
 
+func exit(new_state : String):
+	super.exit(new_state)
+	
+	$Timersummon.stop()
 
 func _on_timersummon_timeout() -> void:
 	var arm :Node2D= ARM.instantiate()

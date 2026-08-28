@@ -8,12 +8,16 @@
 [ext_resource type="Script" uid="uid://l2trjpie84a7" path="res://scripts/EnemyStates/trackJump.gd" id="6_udfl5"]
 [ext_resource type="Script" uid="uid://hw50s2svrrq" path="res://scripts/EnemyStates/trackSlam.gd" id="7_n3212"]
 [ext_resource type="Script" uid="uid://cv1fptmvhj0su" path="res://scripts/EnemyStates/ArmsAttack.gd" id="8_udfl5"]
+[ext_resource type="PackedScene" uid="uid://bg4at0b60p5el" path="res://hurt_box.tscn" id="9_n3212"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvhhs"]
-size = Vector2(150, 434)
+size = Vector2(150, 430)
 
 [sub_resource type="LabelSettings" id="LabelSettings_hwpof"]
 font_size = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5cii"]
+size = Vector2(129, 417)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1152984932]
 collision_layer = 32
@@ -48,7 +52,7 @@ start_state = NodePath("Aim")
 script = ExtResource("5_nsxeh")
 
 [node name="Timer" type="Timer" parent="StateMachine/Track/Aim" unique_id=57290470]
-wait_time = 0.7
+wait_time = 0.5
 one_shot = true
 
 [node name="Jump" type="Node" parent="StateMachine/Track" unique_id=1781706032]
@@ -64,12 +68,19 @@ script = ExtResource("8_udfl5")
 wait_time = 0.4
 
 [node name="debug" type="Label" parent="." unique_id=884491244]
+visible = false
 offset_left = 152.0
 offset_top = -10.0
 offset_right = 209.0
 offset_bottom = 35.0
 text = "Idle"
 label_settings = SubResource("LabelSettings_hwpof")
+
+[node name="HurtBox" parent="." unique_id=2120714788 instance=ExtResource("9_n3212")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=715900475]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_q5cii")
 
 [connection signal="timeout" from="StateMachine/Track/Aim/Timer" to="StateMachine/Track/Aim" method="_on_timer_timeout"]
 [connection signal="finished_attack" from="StateMachine/Track/Slam" to="StateMachine/Track" method="_on_slam_finished_attack"]
