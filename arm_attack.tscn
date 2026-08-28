@@ -7,7 +7,7 @@
 font_size = 64
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5cii"]
-size = Vector2(146, 470.5)
+size = Vector2(122, 470.5)
 
 [node name="ArmAttack" type="Node2D" unique_id=839346521]
 z_index = -3
@@ -29,6 +29,12 @@ text = "!!!"
 label_settings = SubResource("LabelSettings_q5cii")
 
 [node name="HurtBox" parent="." unique_id=2120714788 instance=ExtResource("1_xl2oh")]
+
+[node name="ColorRect" type="ColorRect" parent="HurtBox" unique_id=1535112286]
+offset_left = 6.0
+offset_top = 18.0
+offset_right = 145.0
+offset_bottom = 484.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1422016260]
 position = Vector2(76, 252.75)

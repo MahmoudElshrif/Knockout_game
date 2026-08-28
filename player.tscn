@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cb64q6j17fk5k" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://bdasuciprilkl" path="res://gloves.tscn" id="2_onrkg"]
-[ext_resource type="AudioStream" uid="uid://eib3sjvujc0i" path="res://assets/sfx/final/air_swoosh_other.wav" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://dulo6c020v1ox" path="res://assets/sfx/final/air_swoosh.wav" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5cii"]
 size = Vector2(22, 16)
@@ -13,7 +13,6 @@ collision_layer = 16
 collision_mask = 18
 script = ExtResource("1_4flbx")
 attack_height = 400.0
-movement_speed = 400.0
 jump_height = 1000.0
 grav = 50.0
 
@@ -49,4 +48,4 @@ rotation = 0.43143052
 
 [node name="sprint" type="AudioStreamPlayer2D" parent="sfx" unique_id=2041284113]
 stream = ExtResource("3_i3pqv")
-volume_db = -5.0
+volume_db = -8.0

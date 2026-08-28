@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ceqtbg6gcakpl"]
+
+[ext_resource type="Texture2D" uid="uid://6hwap42rsh4g" path="res://assets/circle.svg" id="1_sbq34"]
+[ext_resource type="Script" uid="uid://of64xiiifiq7" path="res://score_bell.gd" id="2_3hyku"]
+
+[node name="ScoreBell" type="Sprite2D" unique_id=32121403]
+modulate = Color(0.52, 0.52, 0.52, 1)
+texture = ExtResource("1_sbq34")
+script = ExtResource("2_3hyku")

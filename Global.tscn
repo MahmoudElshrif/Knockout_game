@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://cvwepkjo7aeff"]
 
 [ext_resource type="Script" uid="uid://brk7l7a4yov12" path="res://global.gd" id="1_4mbhf"]
+[ext_resource type="PackedScene" uid="uid://q23il6w1ncq7" path="res://score_screen.tscn" id="2_hnvys"]
 
 [node name="Global" type="Node2D" unique_id=1602083421]
+process_mode = 3
 script = ExtResource("1_4mbhf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=972740467]
+visible = false
+
+[node name="ScoreScreen" parent="CanvasLayer" unique_id=754374376 instance=ExtResource("2_hnvys")]

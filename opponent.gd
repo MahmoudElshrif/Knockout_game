@@ -19,6 +19,7 @@ func damage(power : int):
 	if(health <= 0):
 		$ColorRect.color = Color.GREEN
 		phase += 1
+		EventBus.enenmy_knockout.emit()
 		await get_tree().create_timer(1.3).timeout
 	else:
 		await get_tree().create_timer(0.5).timeout

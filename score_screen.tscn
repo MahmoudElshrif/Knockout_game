@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://q23il6w1ncq7"]
+
+[ext_resource type="Script" uid="uid://banjoxxvwyojs" path="res://score_screen.gd" id="1_juxjb"]
+[ext_resource type="PackedScene" uid="uid://ceqtbg6gcakpl" path="res://Score_bell.tscn" id="2_3r2db"]
+
+[node name="ScoreScreen" type="Node2D" unique_id=754374376]
+script = ExtResource("1_juxjb")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=869885430]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 1297.0
+offset_bottom = 736.0
+color = Color(0.18, 0.18, 0.18, 0.6)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1367287653]
+offset_left = 635.0
+offset_top = -236.0
+offset_right = 648.0
+offset_bottom = 986.0
+rotation = 0.24161106
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="enemy" type="Node2D" parent="." unique_id=469398976]
+
+[node name="1" parent="enemy" unique_id=32121403 instance=ExtResource("2_3r2db")]
+position = Vector2(339, 176)
+
+[node name="2" parent="enemy" unique_id=2022736100 instance=ExtResource("2_3r2db")]
+position = Vector2(339, 360)
+
+[node name="3" parent="enemy" unique_id=1535428134 instance=ExtResource("2_3r2db")]
+position = Vector2(339, 552)
+
+[node name="player" type="Node2D" parent="." unique_id=1898202740]
+position = Vector2(656, 0)
+
+[node name="1" parent="player" unique_id=1691173741 instance=ExtResource("2_3r2db")]
+position = Vector2(339, 176)
+
+[node name="2" parent="player" unique_id=1650672064 instance=ExtResource("2_3r2db")]
+position = Vector2(339, 360)
+
+[node name="3" parent="player" unique_id=1920207782 instance=ExtResource("2_3r2db")]
+position = Vector2(339, 552)

@@ -113,11 +113,13 @@ func _handle_movement():
 	var vel = move_dir * movement_speed
 	
 	if(Input.is_action_pressed("sprint")):
-		vel *= 2.4
+		vel *= 2.7
 	
 	
-	velocity.x = vel
+	velocity.x = lerp(velocity.x,vel,0.7)
 	
+	if(Input.is_action_just_pressed("sprint")):
+		vel += 200 * sign(vel)
 	if(Input.is_action_just_pressed("jump")):
 		$buffer.start()
 		
