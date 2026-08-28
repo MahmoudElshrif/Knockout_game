@@ -8,7 +8,7 @@ signal finish
 
 @export var move_speed: float = 400.0
 
-@export var indicator_spacing: float = 120.0
+@export var indicator_spacing: float = 70.0
 
 const EDGE_ZONE := 0.2
 const GOOD_ZONE := 0.45

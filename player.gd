@@ -16,6 +16,8 @@ var attack_power : int = 0
 var is_attacking := false
 var attack_tween : Tween
 
+var dash_dir := 0
+
 var is_dodging := false
 var bar : AttackBar
 
@@ -111,15 +113,17 @@ func _handle_movement():
 	
 	
 	var vel = move_dir * movement_speed
+	velocity.y += grav
 	
 	if(Input.is_action_pressed("sprint")):
-		vel *= 2.7
+		vel *= 2.3
 	
 	
 	velocity.x = lerp(velocity.x,vel,0.7)
 	
 	if(Input.is_action_just_pressed("sprint")):
-		vel += 200 * sign(vel)
+		dash_dir = sign(vel)
+		$dash.start()
 	if(Input.is_action_just_pressed("jump")):
 		$buffer.start()
 		
@@ -132,7 +136,9 @@ func _handle_movement():
 			$buffer.stop()
 			jump()
 	
-	velocity.y += grav
+	
+	if($dash.time_left > 0):
+		velocity = Vector2(dash_dir * 2000,0)
 	
 	move_and_slide()
 	
